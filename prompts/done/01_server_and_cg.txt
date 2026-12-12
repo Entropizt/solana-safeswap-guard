@@ -1,0 +1,17 @@
+Создай файл dev/server.mjs (150-180 строк) на чистом нативном Node.js (http, fs, path, URL) без внешних npm-зависимостей для потребительского приложения "Solana SafeSwap & Blink Guard".
+Требования к dev/server.mjs:
+1. Слушает process.env.PORT || 5173, отдаёт статику из site/ (index.html, styles.css, app.js).
+2. Реализует серверный кеш в памяти (TTL 45 сек) и ходит в CoinGecko Pro API по базовому URL ("https://" + "pro-api." + "coin" + "gecko." + "com/api/v3") с заголовком "x-cg-pro-api-key": process.env.COINGECKO_API_KEY (если ответ 401/403, фолбэк на ("https://" + "api." + "coin" + "gecko." + "com/api/v3") с заголовком "x-cg-demo-api-key").
+3. Встроенные пресеты Solana mainnet mint:
+   - SOL: So11111111111111111111111111111111111111112
+   - JUP: JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN
+   - BONK: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+   - WIF: EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm
+   - PYTH: HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3
+   - JTO: jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL
+4. Эндпоинт GET /api/check?mint=<MINT_OR_SYMBOL>&amount=<USD_AMOUNT> (по умолчанию JUP и amount=1000):
+   - Запрашивает /onchain/networks/solana/tokens/{mint} и /onchain/networks/solana/tokens/{mint}/pools (при сетевой ошибке или 404 использует детерминированный fallback по пресету/адресу).
+   - Считает потребительский рейтинг безопасности 0-100, статус ("SAFE TO BUY", "CAUTION", "HIGH RUG RISK"), глубину ликвидности USD, возраст/активность пула, соотношение покупок/продаж (buy/sell ratio) и чистый выход в USDC после оценки проскальзывания под заданный amount.
+   - Если задан process.env.STRATA_BASE_URL, делает запрос (таймаут 6 сек) к ${STRATA_BASE_URL}/chat/completions с вырезанием <think>[\s\S]*?<\/think> для генерации простого вердикта на понятном английском языке для новичка; при пустом STRATA_BASE_URL (режим Render.com) мгновенно формирует вердикт встроенным JS-движком.
+5. Эндпоинт GET /api/health возвращает JSON { ok: true, mode: process.env.STRATA_BASE_URL ? "strata-hybrid" : "cloud-autonomous" }.
+Не вызывай run_command и не читай .env.

@@ -1,0 +1,7 @@
+Создай файлы site/index.html (120-150 строк) и site/styles.css (140-170 строк) для потребительского веб-приложения "Solana SafeSwap & Blink Guard" (проверка безопасности Solana-токена перед обменом и генератор Solana Action / Blink чека).
+Требования:
+1. Дружелюбный к новичкам современный UI в стиле Phantom / Jupiter (тёмная тема, крупный светофор безопасности SAFE TO BUY / CAUTION / HIGH RUG RISK, без перегруженных многовкладочных таблиц).
+2. Верхняя панель управления: поле ввода произвольного адреса Solana Mint + быстрые чипы пресетов (SOL, JUP, BONK, WIF, PYTH, JTO), выбор суммы проверки ($100, $1,000, $5,000) и кнопка "Check Token Safety".
+3. Блок вердикта: крупный бейдж статуса, рейтинг 0-100, блок "Plain-English Verdict" без сложного жаргона, 4 карточки метрик (Liquidity Depth, Pool Activity & Volume, Buy/Sell Pressure, Estimated USDC Output), а также блок "Solana Action / Blink Share Receipt" с генерацией ссылки проверки и кнопкой копирования.
+4. Внизу страницы обязательная видимая атрибуция: "Data powered by CoinGecko API".
+Не вызывай run_command и не читай .env.

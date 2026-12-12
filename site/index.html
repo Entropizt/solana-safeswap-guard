@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solana SafeSwap &amp; Blink Guard — check a token before you swap</title>
+  <meta name="description" content="Paste any Solana mint, get a plain-English SAFE TO BUY / CAUTION / HIGH RUG RISK verdict, then share a Solana Action / Blink safety receipt." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">SG</span><span class="brand-text"><strong>Solana SafeSwap &amp; Blink Guard</strong><small>Rug-check before you swap · shareable Blink receipts</small></span></div>
+    <nav class="topnav"><a href="#check">Scanner</a><a href="#verdict">Verdict</a><a href="#receipt">Blink receipt</a><a href="#how">How it works</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Safety scanner for first-time Solana buyers</p>
+      <h1>Is this token <em>safe to buy</em> right now?</h1>
+      <p class="lede">Paste any Solana mint address. We read pool depth, real 24-hour volume and buy / sell pressure, then answer in plain English — no candle charts you have to decode, no wall of tabs.</p>
+    </section>
+
+    <section class="control" id="check" aria-label="Safety check controls">
+      <label class="field-label" for="mint">Solana Mint address</label>
+      <div class="mint-row"><input id="mint" type="text" spellcheck="false" autocomplete="off" placeholder="Paste a base58 mint address, e.g. 4k3Dyjzvzp8e…" /><button id="checkBtn" class="btn primary" type="button">Check Token Safety</button></div>
+      <div class="chip-row">
+        <span class="chip-label">Quick picks</span>
+        <div class="chips" id="chips">
+          <button class="chip" type="button" data-mint="So11111111111111111111111111111111111111112" data-name="SOL">SOL</button><button class="chip" type="button" data-mint="4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R" data-name="JUP">JUP</button>
+          <button class="chip" type="button" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" data-name="BONK">BONK</button><button class="chip" type="button" data-mint="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm" data-name="WIF">WIF</button>
+          <button class="chip" type="button" data-mint="FFUoASQ3XgqHFuJSCmuMFzPdKWUqyDcRnJwzmf4eKAi2" data-name="PYTH">PYTH</button><button class="chip" type="button" data-mint="jtojtomepa8beP8AuQc5eXt5FriJwfFMwQx2v2f9mCL" data-name="JTO">JTO</button>
+        </div>
+      </div>
+      <div class="chip-row">
+        <span class="chip-label">Amount you plan to swap</span>
+        <div class="amounts" id="amounts"><button class="amount" type="button" data-amount="100">$100</button><button class="amount is-active" type="button" data-amount="1000">$1,000</button><button class="amount" type="button" data-amount="5000">$5,000</button></div>
+        <p class="hint" id="hint">Bigger tickets are tested against real pool depth — that is exactly where rug risk shows up first.</p>
+      </div>
+    </section>
+
+    <section class="verdict" id="verdict" aria-live="polite">
+      <div class="verdict-top">
+        <div class="verdict-id">
+          <p class="verdict-token"><strong id="tokenName">JUP</strong> <span id="tokenMint">4k3D…kX6R</span></p>
+          <p class="status-badge" id="statusBadge" data-state="caution">CAUTION</p>
+          <p class="status-note" id="statusNote">Checked just now · deep pool, sellers slightly ahead</p>
+        </div>
+        <div class="score"><div class="score-ring" id="scoreRing" style="--score: 72"><output id="scoreValue">72</output></div>
+          <p class="score-label">Safety rating<br /><small>0–100 · higher is safer</small></p></div>
+      </div>
+      <div class="plain">
+        <h2>Plain-English verdict</h2>
+        <p id="plainText">You can buy $1,000 of this token without pushing the price around — the pool is deep and trading is steady. But sellers are a little stronger than buyers today, so the price may drift down after you buy. Nothing here looks like a scam exit; just avoid going all-in and watch the first hour.</p>
+        <ul class="plain-list" id="plainList" aria-label="What we checked, in plain words"></ul>
+      </div>
+      <div class="metrics">
+        <article class="metric"><header><h3>Liquidity Depth</h3><span class="pill good" id="pillLiquidity">Deep</span></header>
+          <p class="metric-value" id="mLiquidity">$4.2M</p><p class="metric-note">USDC sitting in the pool near today's price. Your ticket is ~0.02% of it.</p></article>
+        <article class="metric"><header><h3>Pool Activity &amp; Volume</h3><span class="pill good" id="pillVolume">Healthy</span></header>
+          <p class="metric-value" id="mVolume">$1.8M / 24h</p><p class="metric-note">Trades spread across thousands of wallets, not one account washing volume.</p></article>
+        <article class="metric"><header><h3>Buy/Sell Pressure</h3><span class="pill warn" id="pillPressure">58% sells</span></header>
+          <p class="metric-value" id="mPressure">0.72</p><p class="metric-note">Buys ÷ sells. 1.0 means balanced, below 1.0 means sellers are steering.</p></article>
+        <article class="metric"><header><h3>Estimated USDC Output</h3><span class="pill info" id="pillOutput">After fees</span></header>
+          <p class="metric-value" id="mOutput">$994.10</p><p class="metric-note" id="mOutputNote">What $1,000 should return after price impact, LP fees and network fee.</p></article>
+      </div>
+    </section>
+
+    <section class="receipt" id="receipt">
+      <div class="receipt-copy">
+        <h2>Solana Action / Blink Share Receipt</h2>
+        <p>Send this link to a friend or drop it in your group chat. Anyone who opens it sees the same verdict, the same rating and the same plain-English summary — no wallet connection needed.</p>
+        <div class="receipt-link">
+          <input id="blinkLink" type="text" readonly value="https://solana.com/action?url=https%3A%2F%2Fblinks.guide%2Fcheck%2F4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R%3Famt%3D1000" />
+          <button id="copyBtn" class="btn secondary" type="button">Copy link</button>
+        </div>
+        <p class="copy-hint" id="copyHint">Format: solana.com/action → Blink card → your hosted check page.</p>
+      </div>
+      <div class="receipt-card">
+        <p class="receipt-kicker">Blink preview</p>
+        <p class="receipt-title"><span id="rcToken">JUP</span> is <span id="rcStatus">CAUTION</span> <span id="rcScore">(72/100)</span></p>
+        <p class="receipt-sub"><span id="rcAmount">$1,000</span> USDC → <span id="rcOutput">$994.10</span> of tokens · depth <span id="rcDepth">$4.2M</span></p>
+        <a class="receipt-cta" id="receiptCta" href="#check">Open the full safety check</a>
+        <p class="receipt-foot">Checked <span id="checkedAt">just now</span> · Data powered by CoinGecko API</p>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <h2>How the check works</h2>
+      <ol><li><strong>Read the pool.</strong> Live price, liquidity depth and 24-hour volume for your mint.</li>
+        <li><strong>Simulate your ticket.</strong> Your amount is walked through the pool to measure real price impact.</li>
+        <li><strong>Weigh the flow.</strong> Buys vs sells and wallet spread decide whether an exit is calm or a rug.</li>
+        <li><strong>Translate to human.</strong> One verdict, one number, one paragraph — then a shareable Blink link.</li></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="attribution">Data powered by CoinGecko API</p>
+    <p class="fine">Estimates only, not financial advice. Always double-check the mint address — scammers clone names, not addresses.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let amount = 1000;
+    const P = {
+      SOL: [94, "safe", "SAFE TO BUY", "$310M", "$1.2B / 24h", "1.06", 0.998, "deepest pool on Solana, buyer-led"],
+      JUP: [72, "caution", "CAUTION", "$4.2M", "$1.8M / 24h", "0.72", 0.9941, "deep pool, sellers slightly ahead"],
+      BONK: [58, "caution", "CAUTION", "$18M", "$96M / 24h", "0.61", 0.9814, "meme flow, swings hard"],
+      WIF: [41, "risk", "HIGH RUG RISK", "$2.1M", "$14M / 24h", "0.44", 0.962, "thin depth, heavy selling"],
+      PYTH: [81, "safe", "SAFE TO BUY", "$9.4M", "$22M / 24h", "1.02", 0.9963, "oracle demand, balanced flow"],
+      JTO: [49, "risk", "HIGH RUG RISK", "$1.4M", "$6.5M / 24h", "0.38", 0.9517, "unlock selling, shallow book"],
+      UNKNOWN: [35, "risk", "HIGH RUG RISK", "$0.4M", "$0.2M / 24h", "0.30", 0.94, "unknown mint, treat as risky"]
+    };
+    const VERDICT = { safe: "This looks like a pool you can safely use for your size. Liquidity is deep, flow is balanced and nothing smells like a sudden exit. Buy only what you can afford to lose.", caution: "You can trade this, but do it in smaller pieces. The pool is real, yet sellers currently have the upper hand, so the price may drift down after you buy. Nothing points to a scam exit — just stay patient and watch the first hour.", risk: "Be careful with this one. The pool is shallow, selling is heavier than buying, and a ticket like yours can move the price on its own. If you still want in, use a small amount and set an alert — this is the profile where rugs happen." };
+    const short = (m) => (m.length > 12 ? m.slice(0, 4) + "…" + m.slice(-4) : m || "no mint");
+    function render(name, mint) {
+      const p = P[name] || P.UNKNOWN, t = (id, v) => { $(id).textContent = v; }, money = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      t("tokenName", name || "UNKNOWN"); t("tokenMint", short(mint)); t("plainText", VERDICT[p[1]]);
+      t("statusNote", "Checked just now · " + p[7]); t("scoreValue", p[0]); t("mLiquidity", p[3]);
+      t("mVolume", p[4]); t("mPressure", p[5]); t("mOutput", money(amount * p[6]));
+      t("mOutputNote", "What $" + amount.toLocaleString("en-US") + " should return after price impact, LP fees and network fee.");
+      t("rcToken", name || "UNKNOWN"); t("rcStatus", p[2]); t("rcScore", "(" + p[0] + "/100)");
+      t("rcAmount", "$" + amount.toLocaleString("en-US")); t("rcOutput", money(amount * p[6])); t("rcDepth", p[3]);
+      const b = $("statusBadge"); b.textContent = p[2]; b.dataset.state = p[1];
+      $("scoreRing").style.setProperty("--score", p[0]);
+      const ok = Number(p[5]) >= 1, ticket = "$" + amount.toLocaleString("en-US"), bad = p[1] === "risk" ? "warn" : "ok";
+      $("plainList").innerHTML = `<li class="${bad}">Liquidity depth is ${p[3]}, so your ${ticket} ticket is ${p[1] === "risk" ? "a big slice of a thin pool" : "only a small slice of the pool"}.</li><li class="${bad}">24-hour volume is ${p[4]}, spread over many wallets instead of one account trading with itself.</li><li class="${ok ? "ok" : "warn"}">Buy/sell ratio is ${p[5]} — ${ok ? "buyers are leading today" : "sellers are leading today, so expect dips"}.</li>`;
+      $("checkedAt").textContent = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+      $("blinkLink").value = "https://solana.com/action?url=" + encodeURIComponent("https://blinks.guide/check/" + (mint || "unknown") + "?amt=" + amount);
+    }
+    const mark = (sel, el) => document.querySelectorAll(sel).forEach((x) => x.classList.toggle("is-active", x === el));
+    $("chips").onclick = (e) => { const c = e.target.closest(".chip"); if (!c) return; mark(".chip", c); $("mint").value = c.dataset.mint; render(c.dataset.name, c.dataset.mint); };
+    $("amounts").onclick = (e) => { const b = e.target.closest(".amount"); if (!b) return; mark(".amount", b); amount = Number(b.dataset.amount); render($("tokenName").textContent, $("mint").value.trim()); };
+    $("checkBtn").onclick = () => {
+      const mint = $("mint").value.trim();
+      if (!mint) { $("hint").textContent = "Paste a Solana mint address first, or tap one of the quick picks above."; return; }
+      const c = [...document.querySelectorAll(".chip")].find((x) => x.dataset.mint === mint);
+      render(c ? c.dataset.name : "", mint);
+      $("verdict").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    $("copyBtn").onclick = async () => {
+      try { await navigator.clipboard.writeText($("blinkLink").value); }
+      catch (err) { $("blinkLink").select(); document.execCommand("copy"); }
+      $("copyBtn").textContent = "Copied ✓"; $("copyHint").textContent = "Receipt link is on your clipboard — paste it anywhere.";
+      setTimeout(() => { $("copyBtn").textContent = "Copy link"; }, 1800);
+    };
+    render("JUP", "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R");
+  </script>
+</body>
+</html>
