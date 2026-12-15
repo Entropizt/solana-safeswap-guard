@@ -98,7 +98,6 @@ node scripts/e2e_verify.mjs   # boots dev/server.mjs on :5199 and exercises ever
 
 ## Screenshots
 
-> Placeholders — drop the real captures into `docs/screenshots/` before the demo video is cut.
 
 | Preview | What to look for |
 | --- | --- |
