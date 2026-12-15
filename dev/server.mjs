@@ -81,12 +81,15 @@ function fallbackPools(mint) {
 // Consumer safety score 0-100 from liquidity depth, pool age, buy/sell flow and turnover stress.
 function analyze(token, pools, mint, symbol, amountUsd) {
   let liq = 0, vol = 0, buys = 0, sells = 0, oldest = Date.now();
-  for (const p of pools) {
-    liq += Number(p.reserves_in_usd ?? p.reservesInUsd) || 0;
-    vol += Number(p.volume_usd_24h ?? p.volumeUsd24h) || 0;
-    const tx = p.transactions_24h || p.transactions24h || {};
+  for (const rawP of pools) {
+    const p = rawP.attributes || rawP;
+    const vObj = p.volume_usd || {};
+    liq += Number(p.reserve_in_usd ?? p.reserves_in_usd ?? p.reservesInUsd) || 0;
+    vol += Number(vObj.h24 ?? p.volume_usd_24h ?? p.volumeUsd24h) || 0;
+    const txAll = p.transactions || p.transactions_24h || p.transactions24h || {};
+    const tx = txAll.h24 || txAll;
     buys += Number(tx.buys) || 0; sells += Number(tx.sells) || 0;
-    const created = Date.parse(p.created_at || token.created_at || '');
+    const created = Date.parse(p.pool_created_at || p.created_at || (token.attributes && token.attributes.created_at) || token.created_at || '');
     if (!Number.isNaN(created)) oldest = Math.min(oldest, created);
   }
   const ageDays = Math.max(1, Math.round((Date.now() - oldest) / 86400000));
